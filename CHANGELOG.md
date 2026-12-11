@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/woodleighschool/freshservice-label/compare/v0.2.4...v0.2.5) (2026-12-11)
+
+
+### Bug Fixes
+
+* **go:** update module golang.org/x/image (v0.48.0 → v0.49.0) ([#113](https://github.com/woodleighschool/freshservice-label/issues/113)) ([877c23a](https://github.com/woodleighschool/freshservice-label/commit/877c23ac1c0a6882ee2646227e8d4023abefddc7))
+
 ## [0.2.4](https://github.com/woodleighschool/freshservice-label/compare/v0.2.3...v0.2.4) (2026-11-11)
 
 
