@@ -6,7 +6,7 @@
 [![Container](https://img.shields.io/badge/container-ghcr.io-2496ED?logo=github&logoColor=white)](https://github.com/orgs/woodleighschool/packages/container/package/freshservice-label)
 [![License](https://img.shields.io/github/license/woodleighschool/freshservice-label)](https://github.com/woodleighschool/freshservice-label/blob/main/LICENSE)
 
-Webhook service for printing Freshservice tickets on a Brother QL-820NWB. Labels use a fixed landscape layout for 62 mm continuous stock, and print jobs are queued in memory.
+Webhook service for printing Freshservice ticket labels on a Brother QL-820NWB. Labels print in landscape on 62 mm continuous stock.
 
 ![Example label](example.png)
 
@@ -41,7 +41,7 @@ Send an Advanced JSON webhook from Freshservice to `/webhook` with `Authorizatio
 | `FRESHSERVICE_LABEL_QUEUE_DEPTH`   | No       | `10`    |
 | `FRESHSERVICE_LABEL_PRINT_TIMEOUT` | No       | `30s`   |
 
-When `FRESHSERVICE_LABEL_LOGO_URL` is set, the PNG is fetched once during startup and kept in memory.
+Print jobs are queued in memory. If `FRESHSERVICE_LABEL_LOGO_URL` is set, the service loads the PNG once at startup.
 
 ## 🪝 Webhook
 
@@ -63,24 +63,10 @@ Rows with an empty or missing `value` are omitted.
 
 ## 🧑‍💻 Development
 
-Run the current checkout with the same environment values:
-
 ```bash
 FRESHSERVICE_LABEL_WEBHOOK_TOKEN=secret \
 FRESHSERVICE_LABEL_PRINTER_ADDR=192.0.2.20 \
 go run ./cmd/freshservice-label
 ```
 
-Repository checks:
-
-```bash
-mise run test
-mise run lint
-mise run preview
-```
-
-`mise run preview` writes `preview.png` without contacting Freshservice or a printer. Set `FRESHSERVICE_LABEL_LOGO_URL` to render a logo.
-
-## 📄 License
-
-Licensed under the [Apache License 2.0](LICENSE).
+`mise run preview` writes a sample label to `preview.png` without contacting Freshservice or a printer. For a custom logo, the preview reads `LOGO_URL`. The service uses `FRESHSERVICE_LABEL_LOGO_URL`.
